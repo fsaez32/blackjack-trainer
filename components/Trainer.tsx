@@ -40,7 +40,7 @@ export default function Trainer() {
 
   return (
     <div className="max-w-md text-center">
-      <h1 className="text-4xl font-bold mb-8">
+      <h1 className="text-4xl font-bold mb-8 text-black-400">
         Blackjack Trainer
       </h1>
 
@@ -50,7 +50,7 @@ export default function Trainer() {
         <p>Precisión: {accuracy}%</p>
         </div>
 
-      <div className="bg-gray-100 rounded-xl p-6">
+      <div className="bg-white-900 border border-black-600 rounded-2xl p-6 shadow-2xl">
         <p className="text-xl mb-2">
           Dealer: {hand.dealer}
         </p>
@@ -62,21 +62,21 @@ export default function Trainer() {
         <div className="grid grid-cols-2 gap-4">
           <button
             onClick={() => checkAnswer("hit")}
-            className="bg-blue-500 text-white p-3 rounded-lg"
+            className="bg-green-500 text-white p-3 rounded-lg"
           >
             Pedir
           </button>
 
           <button
             onClick={() => checkAnswer("stand")}
-            className="bg-green-500 text-white p-3 rounded-lg"
+            className="bg-red-500 text-white p-3 rounded-lg"
           >
             Plantarse
           </button>
 
           <button
             onClick={() => checkAnswer("double")}
-            className="bg-orange-500 text-white p-3 rounded-lg"
+            className="bg-blue-500 text-white p-3 rounded-lg"
           >
             Doblar
           </button>
