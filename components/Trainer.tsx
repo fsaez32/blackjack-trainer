@@ -41,7 +41,7 @@ export default function Trainer() {
   return (
     <div className="max-w-md text-center">
       <h1 className="text-4xl font-bold mb-8 text-black-400">
-        Blackjack Trainer
+        Super Blackjack Trainer
       </h1>
 
       <div className="mb-6">
