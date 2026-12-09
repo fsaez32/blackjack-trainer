@@ -59,16 +59,6 @@ export default function Trainer() {
           Tu mano: {hand.player}
         </p>
 
-        <button
-            onClick={() => {
-            console.log("BOTON PULSADO");
-            alert("Hola");
-            }}
-            className="bg-red-500 text-white p-3 rounded-lg"
-            >
-            Test iPhone
-        </button>
-
         <div className="grid grid-cols-2 gap-4">
           <button
             onClick={() => checkAnswer("hit")}
