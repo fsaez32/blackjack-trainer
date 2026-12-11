@@ -65,7 +65,7 @@ export default function Trainer({ onBack }: TrainerProps) {
   return (
     
     <div className="max-w-md text-center">
-      <h1 className="text-4xl font-bold mb-8 text-black">
+      <h1 className="text-4xl font-bold mb-8 text-white">
         Blackjack Trainer
       </h1>
 
@@ -89,7 +89,7 @@ export default function Trainer({ onBack }: TrainerProps) {
         className={`px-4 py-2 rounded-lg font-medium transition ${
           mode === "all"
             ? "bg-gray-700 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            : "bg-amber-50 text-gray-700 hover:bg-gray-300"
         }`}
       >
         All
@@ -106,7 +106,7 @@ export default function Trainer({ onBack }: TrainerProps) {
         className={`px-4 py-2 rounded-lg font-medium transition ${
           mode === "hard"
             ? "bg-gray-700 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            : "bg-amber-50 text-gray-700 hover:bg-gray-300"
         }`}
       >
         Hard
@@ -123,7 +123,7 @@ export default function Trainer({ onBack }: TrainerProps) {
         className={`px-4 py-2 rounded-lg font-medium transition ${
           mode === "soft"
             ? "bg-gray-700 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            : "bg-amber-50 text-gray-700 hover:bg-gray-300"
         }`}
       >
         Soft
@@ -140,20 +140,20 @@ export default function Trainer({ onBack }: TrainerProps) {
         className={`px-4 py-2 rounded-lg font-medium transition ${
           mode === "pairs"
             ? "bg-gray-700 text-white"
-            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            : "bg-amber-50 text-gray-700 hover:bg-gray-300"
         }`}
       >
         Pairs
       </button>
     </div>
 
-      <div className="mb-6">
+      <div className="mb-6 text-white">
         <p>Aciertos: {correct}</p>
         <p>Fallos: {wrong}</p>
         <p>Precisión: {accuracy}%</p>
         </div>
 
-      <div className="bg-white-900 border border-black-600 rounded-2xl p-6 shadow-2xl">
+      <div className="bg-amber-50 border border-gray-300 rounded-2xl p-6 shadow-2xl">
         <p className="text-xl mb-2">
           Dealer: {hand.dealer}
         </p>

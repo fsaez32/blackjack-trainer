@@ -2,14 +2,32 @@
 
 import { useState } from "react";
 import Trainer from "@/components/Trainer";
+import Learn from "@/components/Learn";
+import Play from "@/components/Play";
 
 export default function Home() {
   const [screen, setScreen] = useState("menu");
 
+if (screen === "learn") {
+  return (
+    <main className="min-h-screen flex items-center justify-center p-6 bg-green-950">
+      <Learn onBack={() => setScreen("menu")} />
+    </main>
+  );
+}
+
 if (screen === "practice") {
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-white">
+    <main className="min-h-screen flex items-center justify-center p-6 bg-green-950">
       <Trainer onBack={() => setScreen("menu")} />
+    </main>
+  );
+}
+
+if (screen === "play") {
+  return (
+    <main className="min-h-screen flex items-center justify-center p-6 bg-green-950">
+      <Play onBack={() => setScreen("menu")} />
     </main>
   );
 }
