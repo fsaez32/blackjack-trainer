@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { strategy } from "@/data/strategy";
+import {
+  strategyHard,
+  strategySoft,
+  strategyPairs,
+} from "@/data/strategy";
 
 export default function Trainer() {
   const [index, setIndex] = useState(0);
@@ -9,7 +13,23 @@ export default function Trainer() {
   const [correct, setCorrect] = useState(0);
   const [wrong, setWrong] = useState(0);
 
-  const hand = strategy[index];
+  const [mode, setMode] = useState("hard");
+  const strategyAll = [
+    ...strategyHard,
+    ...strategySoft,
+    ...strategyPairs,
+  ];
+
+  const strategy =
+    mode === "hard"
+      ? strategyHard
+      : mode === "soft"
+      ? strategySoft
+      : mode === "pairs"
+      ? strategyPairs
+      : strategyAll;
+
+  const hand = strategy[index] ?? strategy[0];
 
   const checkAnswer = (answer: string) => {
     if (answer === hand.correctAction) {
@@ -40,9 +60,80 @@ export default function Trainer() {
 
   return (
     <div className="max-w-md text-center">
-      <h1 className="text-4xl font-bold mb-8 text-black-400">
-        Super Blackjack Trainer
+      <h1 className="text-4xl font-bold mb-8 text-black">
+        Blackjack Trainer
       </h1>
+
+      <div className="mb-6 flex justify-center gap-2">
+
+      <button
+        onClick={() => {
+          setMode("all");
+          setIndex(0);
+          setCorrect(0);
+          setWrong(0);
+          setFeedback("");
+        }}
+        className={`px-4 py-2 rounded-lg font-medium transition ${
+          mode === "all"
+            ? "bg-gray-700 text-white"
+            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+        }`}
+      >
+        All
+      </button>
+
+      <button
+        onClick={() => {
+          setMode("hard");
+          setIndex(0);
+          setCorrect(0);
+          setWrong(0);
+          setFeedback("");
+        }}
+        className={`px-4 py-2 rounded-lg font-medium transition ${
+          mode === "hard"
+            ? "bg-gray-700 text-white"
+            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+        }`}
+      >
+        Hard
+      </button>
+
+      <button
+        onClick={() => {
+          setMode("soft");
+          setIndex(0);
+          setCorrect(0);
+          setWrong(0);
+          setFeedback("");
+        }}
+        className={`px-4 py-2 rounded-lg font-medium transition ${
+          mode === "soft"
+            ? "bg-gray-700 text-white"
+            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+        }`}
+      >
+        Soft
+      </button>
+
+      <button
+        onClick={() => {
+          setMode("pairs");
+          setIndex(0);
+          setCorrect(0);
+          setWrong(0);
+          setFeedback("");
+        }}
+        className={`px-4 py-2 rounded-lg font-medium transition ${
+          mode === "pairs"
+            ? "bg-gray-700 text-white"
+            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+        }`}
+      >
+        Pairs
+      </button>
+    </div>
 
       <div className="mb-6">
         <p>Aciertos: {correct}</p>
@@ -64,28 +155,28 @@ export default function Trainer() {
             onClick={() => checkAnswer("hit")}
             className="bg-green-500 text-white p-3 rounded-lg"
           >
-            Pedir
+            Hit
           </button>
 
           <button
             onClick={() => checkAnswer("stand")}
             className="bg-red-500 text-white p-3 rounded-lg"
           >
-            Plantarse
+            Stand
           </button>
 
           <button
             onClick={() => checkAnswer("double")}
-            className="bg-blue-500 text-white p-3 rounded-lg"
+            className="bg-purple-500 text-white p-3 rounded-lg"
           >
-            Doblar
+            Double
           </button>
 
           <button
             onClick={() => checkAnswer("split")}
-            className="bg-purple-500 text-white p-3 rounded-lg"
+            className="bg-yellow-500 text-white p-3 rounded-lg"
           >
-            Separar
+            Split
           </button>
         </div>
 
