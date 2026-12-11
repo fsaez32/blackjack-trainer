@@ -7,7 +7,11 @@ import {
   strategyPairs,
 } from "@/data/strategy";
 
-export default function Trainer() {
+interface TrainerProps {
+  onBack: () => void;
+}
+
+export default function Trainer({ onBack }: TrainerProps) {
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [correct, setCorrect] = useState(0);
@@ -38,7 +42,7 @@ export default function Trainer() {
     } else {
       setWrong((v) => v + 1);
       setFeedback(
-        `❌ Incorrecto. La respuesta correcta era ${hand.correctAction}`
+        `❌ Incorrecto. Es ${hand.correctAction}`
       );
     }
   
@@ -59,10 +63,18 @@ export default function Trainer() {
   
 
   return (
+    
     <div className="max-w-md text-center">
       <h1 className="text-4xl font-bold mb-8 text-black">
         Blackjack Trainer
       </h1>
+
+      <button
+        onClick={onBack}
+        className="mb-4 px-4 py-2 bg-gray-700 text-white rounded-lg"
+      >
+        ← Menú
+      </button>
 
       <div className="mb-6 flex justify-center gap-2">
 
