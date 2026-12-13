@@ -131,11 +131,11 @@ export default function Learn({ onBack }: LearnProps) {
           <h2 className="text-xl font-bold text-gray-900 mb-2">
             A,2 hasta A,6
           </h2>
-          <p className="text-green-700">
-            ✅ Hit vs 2-3 y 7-A
-          </p>
           <p className="text-purple-700">
             ❗❗ Doblar vs 4-6
+          </p>
+          <p className="text-green-700">
+            ✅  Hit el resto
           </p>
         </div>
 
@@ -144,31 +144,22 @@ export default function Learn({ onBack }: LearnProps) {
             A,7 tres alternativas
           </h2>
           <p className="text-purple-700">
-            ❗❗ entre 2-6 Doblar 
+            ❗❗ Entre 3-6 Doblar 
           </p>
             <p className="text-red-700">
             🖐 Stand vs 2, 7 y 8
           </p>
           <p className="text-green-700">
-            ✅ 9, 10 y A hit
+            ✅  9, 10 y A hit
           </p>
         </div>
 
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
           <h2 className="text-xl font-bold text-gray-900 mb-2">
-            A,8 y 9 ya son ganadoras
+            A,8 y A,9 son ganadoras
           </h2>
           <p className="text-red-700">
             🖐 Siempre Stand
-          </p>
-        </div>
-
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">
-            Doble As, es siempre doblar!
-          </h2>
-          <p className="text-purple-700 font-medium">
-            ❗❗ Siempre Doblar
           </p>
         </div>
 
@@ -180,17 +171,98 @@ export default function Learn({ onBack }: LearnProps) {
 
 if (section === "pairs") {
   return (
-    <div className="max-w-md text-center text-white">
+    <div className="max-w-xl text-center text-white">
+
       <button
         onClick={() => setSection("menu")}
-        className="mb-4 px-4 py-2 bg-gray-700 rounded-lg"
+        className="mb-6 px-4 py-2 bg-gray-700 rounded-lg"
       >
         ← Volver
       </button>
 
-      <h1 className="text-3xl font-bold">
-        Pairs
+      <h1 className="text-3xl font-bold mb-6">
+        📚 Pairs
       </h1>
+
+      <div className="space-y-4">
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 2 y 3
+          </h2>
+          <p className="text-yellow-500 font-medium">
+            ✂️ Split entre 4 y 7
+          </p>
+          <p className="text-green-700">
+            ✅ El resto hit
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 4, es un hard 8.
+          </h2>
+          <p className="text-green-700 font-medium">
+            ✅ Siempre hit
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 5, es un hard 10
+          </h2>
+          <p className="text-purple-700">
+            ❗❗ Doblar vs 2-9
+          </p>
+          <p className="text-green-700">
+            ✅ Hit vs 10-A
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 6 o 7
+          </h2>
+          <p className="text-yellow-500 font-medium">
+            ✂️ Split vs 2-6
+          </p>
+          <p className="text-green-700">
+            ✅ Hit vs 7-A
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 8 o A
+          </h2>
+          <p className="text-yellow-500">
+            ✂️ Siempre split
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 9, el mas raro
+          </h2>
+          <p className="text-red-700">
+            🖐 Stand vs 7, 10 y A
+          </p>
+          <p className="text-yellow-500">
+            ✂️ Split el resto.
+          </p>
+        </div>
+
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-xl text-left">
+          <h2 className="text-xl font-bold text-gray-900 mb-2">
+            Par de 10 es ganador
+          </h2>
+          <p className="text-red-700">
+            🖐 Siempre Stand
+          </p>
+        </div>
+
+      </div>
+
     </div>
   );
 }
